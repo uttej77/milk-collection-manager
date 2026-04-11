@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -21,9 +23,9 @@ public class FarmerDto {
     
     private String village;
     
-    private java.math.BigDecimal ratePerFat;
+    private BigDecimal ratePerFat;
     
     private String rateType;
     
-    private java.math.BigDecimal ratePerLiter;
+    private BigDecimal ratePerLiter;
 }

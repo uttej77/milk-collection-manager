@@ -25,6 +25,11 @@ public class MilkCollectionController {
         return new ResponseEntity<>(milkCollectionService.addCollection(dto), HttpStatus.CREATED);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<MilkCollectionDto> updateCollection(@PathVariable Long id, @Valid @RequestBody MilkCollectionDto dto) {
+        return ResponseEntity.ok(milkCollectionService.updateCollection(id, dto));
+    }
+
     @GetMapping("/farmer/{farmerId}")
     public ResponseEntity<List<MilkCollectionDto>> getFarmerHistory(@PathVariable Long farmerId) {
         return ResponseEntity.ok(milkCollectionService.getFarmerMilkHistory(farmerId));

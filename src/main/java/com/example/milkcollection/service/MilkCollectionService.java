@@ -61,6 +61,43 @@ public class MilkCollectionService {
         return mapToDto(collection);
     }
 
+    @Transactional
+    public MilkCollectionDto updateCollection(Long id, MilkCollectionDto dto) {
+        MilkCollection collection = milkCollectionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Collection not found"));
+        Farmer farmer = collection.getFarmer();
+
+        com.example.milkcollection.model.enums.RateType activeType = farmer.getRateType();
+        BigDecimal totalAmount;
+        BigDecimal activeFatRate = farmer.getRatePerFat();
+        BigDecimal activeLiterRate = farmer.getRatePerLiter();
+
+        if (com.example.milkcollection.model.enums.RateType.LITER.equals(activeType)) {
+            if (activeLiterRate == null) {
+                throw new RuntimeException("Rate per liter is not configured for this farmer.");
+            }
+            totalAmount = dto.getMilkQuantity().multiply(activeLiterRate);
+        } else {
+            if (activeFatRate == null) {
+                throw new RuntimeException("Rate per fat is not configured for this farmer.");
+            }
+            totalAmount = dto.getMilkQuantity()
+                    .multiply(dto.getFatPercentage())
+                    .multiply(activeFatRate);
+        }
+
+        collection.setSession(dto.getSession());
+        collection.setMilkQuantity(dto.getMilkQuantity());
+        collection.setFatPercentage(dto.getFatPercentage());
+        collection.setRatePerFat(com.example.milkcollection.model.enums.RateType.LITER.equals(activeType) ? null : activeFatRate);
+        collection.setRatePerLiter(com.example.milkcollection.model.enums.RateType.LITER.equals(activeType) ? activeLiterRate : null);
+        collection.setAppliedRateType(activeType != null ? activeType : com.example.milkcollection.model.enums.RateType.FAT);
+        collection.setTotalAmount(totalAmount);
+
+        collection = milkCollectionRepository.save(collection);
+        return mapToDto(collection);
+    }
+
     public List<MilkCollectionDto> getFarmerMilkHistory(Long farmerId) {
         return milkCollectionRepository.findByFarmerIdOrderByDateTimeDesc(farmerId).stream()
                 .map(this::mapToDto)
