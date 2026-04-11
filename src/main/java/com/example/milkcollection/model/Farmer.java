@@ -1,10 +1,13 @@
 package com.example.milkcollection.model;
 
+import com.example.milkcollection.model.enums.RateType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "farmers")
@@ -25,12 +28,12 @@ public class Farmer {
     private String village;
 
     @Column(name = "rate_per_fat")
-    private java.math.BigDecimal ratePerFat;
+    private BigDecimal ratePerFat;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "rate_type")
-    private com.example.milkcollection.model.enums.RateType rateType;
+    private RateType rateType;
 
     @Column(name = "rate_per_liter")
-    private java.math.BigDecimal ratePerLiter;
+    private BigDecimal ratePerLiter;
 }

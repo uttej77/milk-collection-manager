@@ -1,5 +1,6 @@
 package com.example.milkcollection.model;
 
+import com.example.milkcollection.model.enums.RateType;
 import com.example.milkcollection.model.enums.Session;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -43,7 +44,7 @@ public class MilkCollection {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "applied_rate_type")
-    private com.example.milkcollection.model.enums.RateType appliedRateType;
+    private RateType appliedRateType;
 
     @Column(name = "rate_per_liter", nullable = true, precision = 10, scale = 2)
     private BigDecimal ratePerLiter;
