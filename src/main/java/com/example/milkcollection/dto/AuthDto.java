@@ -22,4 +22,13 @@ public class AuthDto {
         private String username;
         private String role;
     }
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RegisterRequest {
+        private String username;
+        private String password;
+        private com.example.milkcollection.model.enums.Role role;
+    }
 }
